@@ -9,6 +9,7 @@ use App\Models\ArkRevision;
 use App\Models\Status as StatusModel;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
+use Illuminate\Database\Eloquent\Model;
 
 class EditArk extends EditRecord
 {
@@ -21,7 +22,10 @@ class EditArk extends EditRecord
                 ->label(__('ams.button_delete'))
                 ->modalHeading(__('ams.ark_resource_dialog_delete_heading'))
                 ->modalDescription(__('ams.ark_resource_dialog_delete_desc'))
-                ->modalSubmitActionLabel(__('ams.ark_resource_dialog_delete_submit')),
+                ->modalSubmitActionLabel(__('ams.ark_resource_dialog_delete_submit'))
+                ->before(function(Model $ark){
+                    $ark->ark_revisions()->delete();
+                }),
         ];
     }
 
