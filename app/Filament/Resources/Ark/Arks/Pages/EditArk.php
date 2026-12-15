@@ -4,9 +4,7 @@ namespace App\Filament\Resources\Ark\Arks\Pages;
 
 use App\Ams\Metadata;
 use App\Filament\Resources\Ark\Arks\ArkResource;
-use App\Models\Ark as ArkModel;
 use App\Models\ArkRevision;
-use App\Models\Status as StatusModel;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
